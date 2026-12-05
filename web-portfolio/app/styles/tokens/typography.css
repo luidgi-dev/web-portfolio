@@ -7,7 +7,7 @@
  * what stops DM Mono caps from becoming the default voice of every small string.
  */
 
-/* Metadata: kickers, dt keys, figure numbers, dates, footer. 11px is the legibility floor. */
+/* Metadata: kickers, dt keys, figure numbers, dates. 11px is the legibility floor. */
 @utility type-meta {
   font-family: var(--font-mono);
   font-size: 11px;

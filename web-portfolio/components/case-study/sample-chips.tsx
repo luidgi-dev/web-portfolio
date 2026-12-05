@@ -30,7 +30,7 @@ export function SampleChips({ items, code, className }: SampleChipsProps) {
           )}
         >
           <span
-            className="absolute top-2.5 left-4 font-mono text-[11px] tracking-[0.1em] text-foreground/70"
+            className="absolute top-2.5 left-4 type-meta text-foreground/70 normal-case"
             aria-hidden="true"
           >
             {itemCode(code, index)}

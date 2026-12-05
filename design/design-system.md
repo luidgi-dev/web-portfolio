@@ -131,7 +131,7 @@ Accents: Mustard `#D4892A`, Olive `#4A5828`.
 ### Shared token rules
 
 - Components must use semantic classes: `bg-background`, `bg-card`, `text-foreground`, `border-border`.
-- Text in a brand hue uses `text-primary-text` / `text-accent-text`: the hue adjusted per ambiance to reach 4.5:1 on `--card` and `--background` (raw oxblood on night is 2.3:1). Raw `primary` / `accent` stay for fills, borders and swatches. `themes.test.ts` checks every text token in every ambiance.
+- Text in a brand hue uses `text-primary-text` / `text-accent-text`: the hue adjusted per ambiance to reach 4.5:1 on `--card` and `--background` (raw oxblood on night is 2.3:1). Raw `primary` / `accent` stay for fills, borders and swatches. `themes.test.ts` checks every text token in every ambiance on the card, the background, the inactive tab and the accent tag.
 - Never hardcode hex in components; change ambiance via `.theme-0X` on `<html>`.
 - `--glow-color-strong` drives the lamp glow of the modal backdrop, the only glow on the site.
 - `--ornament-color` drives SVG strokes and decorative lines (use `var(--ornament-color)`, not fixed brass).
@@ -176,7 +176,7 @@ font-strive   →  Sora (Strive project only)
 | Metadata | `type-meta` | DM Mono 11px, uppercase, `0.1em` | kickers, `dt` keys, FIG. numbers, tab numerals, dates |
 | Control | `type-control` | DM Sans 13px medium, sentence case | chips, CTAs, tab names, contact tiles, project plaque |
 
-No UI text under 11px: mono caps at 8 to 10px were the default voice before LUI-254 and read as a template. Card labels (DM Sans 11px, see Card labels) and legal footer links (DM Sans 12px) sit outside both roles.
+No UI text under 11px: small mono caps everywhere read as a template. Card labels (DM Sans 11px, see Card labels) and legal footer links (DM Sans 12px) sit outside both roles.
 
 ### Typographic scale (recommended)
 

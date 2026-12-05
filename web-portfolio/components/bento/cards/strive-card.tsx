@@ -49,7 +49,7 @@ export async function StriveCard() {
         <p className="mt-3 flex-1 font-sans text-sm leading-relaxed text-foreground/90">
           {content.summary}
         </p>
-        <p className="mt-3 font-mono text-[9px] tracking-wider text-muted-foreground uppercase">
+        <p className="mt-3 type-meta text-muted-foreground">
           {t('striveAvailability', { host: new URL(meta.url).host })}
         </p>
         <CaseStudyCta />

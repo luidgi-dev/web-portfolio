@@ -80,7 +80,7 @@ export function ErrorPoster({ code, reference, className }: ErrorPosterProps) {
           </g>
         ))}
       </svg>
-      <figcaption className="min-h-[2.4rem] truncate border-t-2 border-(--art-divider) px-4 py-2.5 font-mono text-[10px] text-muted-foreground">
+      <figcaption className="min-h-[2.4rem] truncate border-t-2 border-(--art-divider) px-4 py-2.5 type-meta tracking-normal text-muted-foreground normal-case">
         {reference}
       </figcaption>
     </figure>

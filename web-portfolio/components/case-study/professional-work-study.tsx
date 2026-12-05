@@ -101,9 +101,7 @@ function ProjectsChapter({ chapter, projects }: ProjectsChapterProps) {
             <dl className="mt-5 grid gap-6 md:grid-cols-3 md:gap-8">
               {projectRows.map((row) => (
                 <div key={row}>
-                  <dt className="font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">
-                    {t(row)}
-                  </dt>
+                  <dt className="type-meta text-muted-foreground">{t(row)}</dt>
                   <dd className={cn('mt-2', bodyText)}>{project[row]}</dd>
                 </div>
               ))}

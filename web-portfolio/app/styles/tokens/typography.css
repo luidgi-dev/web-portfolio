@@ -2,4 +2,25 @@
  * Font family tokens are mapped in globals.css @theme.
  * next/font CSS variables (--font-playfair-display, --font-dm-sans, --font-dm-mono)
  * are injected on <html> in app/[locale]/layout.tsx.
+ *
+ * Two roles for small text (design-system.md › Typography). Keeping them distinct is
+ * what stops DM Mono caps from becoming the default voice of every small string.
  */
+
+/* Metadata: kickers, dt keys, figure numbers, dates. 11px is the legibility floor. */
+@utility type-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Things you read or press: chips, CTAs, tab names, contact tiles. */
+@utility type-control {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+}

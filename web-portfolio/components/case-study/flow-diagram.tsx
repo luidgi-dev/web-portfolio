@@ -20,10 +20,7 @@ export function FlowDiagram({ steps, code }: FlowDiagramProps) {
             swatchClass(index)
           )}
         >
-          <span
-            className="font-mono text-[9px] tracking-[0.12em] text-foreground/70"
-            aria-hidden="true"
-          >
+          <span className="type-meta text-foreground/70 normal-case" aria-hidden="true">
             {itemCode(code, index)}
           </span>
           <span className="mt-auto pt-3 text-sm leading-snug font-medium">{step}</span>

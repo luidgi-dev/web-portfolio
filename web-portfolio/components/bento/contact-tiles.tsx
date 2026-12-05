@@ -32,9 +32,7 @@ export function ContactTiles({ className }: { className?: string }) {
               className="h-4 w-4 transition-transform duration-200 group-hover:scale-110"
               aria-hidden="true"
             />
-            <span className="text-center font-mono text-[9px] tracking-[0.12em] uppercase">
-              {linkLabel}
-            </span>
+            <span className="text-center type-control">{linkLabel}</span>
           </a>
         );
       })}

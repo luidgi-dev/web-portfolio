@@ -130,7 +130,8 @@ Accents: Mustard `#D4892A`, Olive `#4A5828`.
 
 ### Shared token rules
 
-- Components must use semantic classes: `bg-background`, `bg-card`, `text-foreground`, `text-primary`, `border-border`.
+- Components must use semantic classes: `bg-background`, `bg-card`, `text-foreground`, `border-border`.
+- Text in a brand hue uses `text-primary-text` / `text-accent-text`: the hue adjusted per ambiance to reach 4.5:1 on `--card` and `--background` (raw oxblood on night is 2.3:1). Raw `primary` / `accent` stay for fills, borders and swatches. `themes.test.ts` checks every text token in every ambiance on the card, the background, the inactive tab and the accent tag.
 - Never hardcode hex in components; change ambiance via `.theme-0X` on `<html>`.
 - `--glow-color-strong` drives the lamp glow of the modal backdrop, the only glow on the site.
 - `--ornament-color` drives SVG strokes and decorative lines (use `var(--ornament-color)`, not fixed brass).
@@ -166,7 +167,16 @@ font-strive   →  Sora (Strive project only)
 
 **DM Sans** → Body copy, descriptions, paragraphs. Weights 400 (normal) and 500 (medium). Generous line-height: `1.6–1.7`. It's the neutral backdrop that lets the serif headings breathe.
 
-**DM Mono** → Labels, captions, metadata, tags, code snippets, timestamps. Uppercase with light letter-spacing (`0.1em` to `0.12em`) when used as a label. Wider tracking reads as a generated template (see Avoid the generated look). Weight 400 or 300 for secondary information.
+**DM Mono** → Metadata only: kickers, spec-list keys, figure numbers, tab numerals, dates, codes. Use the `type-meta` utility (11px, uppercase, `0.1em`). Wider tracking reads as a generated template (see Avoid the generated look).
+
+**Small text has two roles** (utilities in `app/styles/tokens/typography.css`):
+
+| Role | Utility | Spec | Used on |
+|---|---|---|---|
+| Metadata | `type-meta` | DM Mono 11px, uppercase, `0.1em` | kickers, `dt` keys, FIG. numbers, tab numerals, dates |
+| Control | `type-control` | DM Sans 13px medium, sentence case | chips, CTAs, tab names, contact tiles, project plaque |
+
+No UI text under 11px: small mono caps everywhere read as a template. Card labels (DM Sans 11px, see Card labels) and legal footer links (DM Sans 12px) sit outside both roles.
 
 ### Typographic scale (recommended)
 
@@ -176,7 +186,8 @@ font-strive   →  Sora (Strive project only)
 | Section H2 | `clamp(1.8rem, 3vw, 2.8rem)` | Playfair Display | 700 | `-0.01em` |
 | Card Title H3 | `1.25rem–1.5rem` | Playfair Display | 600 | `0` |
 | Body | `0.875rem–1rem` | DM Sans | 400 | `0` |
-| Small metadata / Label | `0.625rem` to `0.75rem` | DM Mono | 400 | `0.12em` |
+| Metadata (`type-meta`) | `11px` | DM Mono | 400 | `0.1em` |
+| Control (`type-control`) | `13px` | DM Sans | 500 | `0` |
 | Code | `0.75rem` | DM Mono | 400 | `0` |
 
 ---
@@ -272,12 +283,10 @@ Not every cell has a label: the hero and the Bauhaus art name themselves. Never 
 ### Tag / Chip
 
 ```tsx
-<span className="font-mono text-[9px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-border text-muted-foreground">
-  Next.js
-</span>
+<span className="bento-chip">Next.js</span> {/* DM Sans 13px medium, sentence case */}
 
-/* Brass accent variant */
-<span className="... border-primary/30 text-primary/80">
+/* Accent variant (McmTag) */
+<span className="... border-primary/30 text-primary-text">
   Featured
 </span>
 ```
@@ -285,8 +294,8 @@ Not every cell has a label: the hero and the Bauhaus art name themselves. Never 
 ### CTA Button
 
 ```tsx
-<button className="flex items-center gap-2 text-foreground/80 text-xs group hover:text-primary transition-colors">
-  <span className="font-mono uppercase tracking-widest text-[9px]">View Project</span>
+<button className="flex items-center gap-2 text-foreground/80 group hover:text-primary-text transition-colors">
+  <span className="type-control">See how it works</span>
   <span className="transition-transform group-hover:translate-x-1">→</span>
 </button>
 ```
@@ -297,9 +306,9 @@ No solid-filled rectangular button except in exceptional cases (the one sanction
 
 ```tsx
 <div className="flex items-center gap-3">
-  <span className="font-mono text-[9px] tracking-[0.12em] text-primary/70 uppercase">Featured Work</span>
+  <span className="type-meta text-muted-foreground">Featured Work</span>
   <div className="flex-1 h-px bg-border" />
-  <span className="font-mono text-[9px] text-muted-foreground">2024</span>
+  <span className="type-meta text-muted-foreground">2024</span>
 </div>
 ```
 
@@ -427,7 +436,7 @@ The 404 and error pages show a printed Bauhaus exhibition poster (`image-27`) wh
 
 - **Headlines**: short and plain, a sentence a person would say. Detail goes in the body text, not in a longer headline.
 - **No stressed keyword**: no italic or colored word inside a headline.
-- **Mono labels**: UPPERCASE with light tracking (`0.12em`). E.g.: `FEATURED PROJECT`, `STACK`, `2024`
+- **Mono labels**: metadata only, `type-meta` (UPPERCASE, `0.1em`). E.g.: `ROLE`, `FIG. 01`, `2024`. Chips and CTAs stay in sentence case.
 - **Body**: conversational, direct, light — no tech buzzwords
 - **Language**: mixing FR/EN is acceptable in this portfolio context
 

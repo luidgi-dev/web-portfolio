@@ -30,19 +30,17 @@ export function SampleChips({ items, code, className }: SampleChipsProps) {
           )}
         >
           <span
-            className="absolute top-2.5 left-4 font-mono text-[9px] tracking-[0.15em] text-foreground/70"
+            className="absolute top-2.5 left-4 type-meta text-foreground/70 normal-case"
             aria-hidden="true"
           >
             {itemCode(code, index)}
           </span>
-          <dt className="order-2 mt-2 font-mono text-[9px] tracking-[0.12em] uppercase">
-            {item.label}
-          </dt>
+          <dt className="order-2 mt-2 type-meta">{item.label}</dt>
           <dd className="order-1 mt-auto font-display text-4xl leading-none font-bold tracking-tight">
             {item.value}
           </dd>
           {item.note ? (
-            <dd className="order-3 mt-3 border-t border-foreground/25 pt-2 font-mono text-[8px] tracking-[0.15em] text-foreground/75 uppercase">
+            <dd className="order-3 mt-3 border-t border-foreground/25 pt-2 type-meta text-foreground/75">
               {item.note}
             </dd>
           ) : null}

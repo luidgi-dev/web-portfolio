@@ -7,9 +7,7 @@ export async function ThemeCard() {
 
   return (
     <BentoCard colSpan={1} label={t('themeLabel')} labelStyle="chip">
-      <p className="mb-3 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">
-        {t('themeHint')}
-      </p>
+      <p className="mb-3 text-sm text-muted-foreground">{t('themeHint')}</p>
       <ThemeSelector />
     </BentoCard>
   );

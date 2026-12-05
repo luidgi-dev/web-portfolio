@@ -2,8 +2,8 @@ import { useTranslations } from 'next-intl';
 import { siteLinks } from '@/lib/site';
 
 const linkClass =
-  'inline-flex min-h-[44px] items-center font-mono text-[9px] tracking-[0.18em] text-foreground/80 uppercase transition-colors duration-200 hover:text-primary focus-visible:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none';
-const textClass = 'font-mono text-[9px] tracking-[0.18em] text-muted-foreground uppercase';
+  'inline-flex min-h-[44px] items-center font-sans text-xs text-foreground/80 transition-colors duration-200 hover:text-primary-text focus-visible:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none';
+const textClass = 'font-sans text-xs text-muted-foreground';
 
 function Separator() {
   return (

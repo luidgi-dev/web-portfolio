@@ -24,9 +24,7 @@ export function ChapterHeading({ chapter, children }: ChapterHeadingProps) {
         {chapter.number}
       </span>
       <div className="min-w-0">
-        <p className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-          {t('chapterKicker', { ...chapter })}
-        </p>
+        <p className="type-meta text-muted-foreground">{t('chapterKicker', { ...chapter })}</p>
         <h3 className="mt-1.5 font-display text-3xl leading-tight font-bold tracking-tight md:text-4xl">
           {children}
         </h3>

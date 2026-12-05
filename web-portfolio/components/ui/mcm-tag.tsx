@@ -10,9 +10,9 @@ export function McmTag({ children, variant = 'default', className }: McmTagProps
   return (
     <span
       className={cn(
-        'rounded-full border px-2.5 py-1 font-mono text-[9px] tracking-wider uppercase transition-colors duration-200',
+        'rounded-full border px-2.5 py-1 type-control transition-colors duration-200',
         variant === 'accent'
-          ? 'border-primary/30 bg-primary/5 text-primary'
+          ? 'border-primary/30 bg-primary/5 text-primary-text'
           : 'border-border bg-transparent text-muted-foreground',
         className
       )}

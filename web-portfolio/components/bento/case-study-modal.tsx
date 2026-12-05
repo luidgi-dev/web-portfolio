@@ -7,10 +7,10 @@ export function CaseStudyCta() {
 
   return (
     <p
-      className="mt-4 inline-flex items-center gap-2 text-foreground/80 transition-colors group-hover:text-primary"
+      className="mt-4 inline-flex items-center gap-2 text-foreground/80 transition-colors group-hover:text-primary-text"
       aria-hidden="true"
     >
-      <span className="font-mono text-[9px] tracking-widest uppercase">{t('caseStudyCta')}</span>
+      <span className="type-control">{t('caseStudyCta')}</span>
       <span className="transition-transform group-hover:translate-x-1">→</span>
     </p>
   );

@@ -28,9 +28,7 @@ export function Plate({ label, caption, children, paired }: PlateProps) {
         {children}
       </div>
       <figcaption className="mt-2.5 text-xs leading-relaxed text-foreground/85">
-        <span className="mr-2 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">
-          {label}
-        </span>
+        <span className="mr-2 type-meta text-muted-foreground">{label}</span>
         {caption}
       </figcaption>
     </figure>

@@ -7,6 +7,10 @@
  * Extended tokens (--glow-color-strong, --sunlight, --ornament-color, etc.) are consumed
  * by the modal backdrop, decoration components, and future MCM art blocks.
  *
+ * --primary-text / --accent-text: the brand hues adjusted to reach 4.5:1 on both
+ * --card and --background. Use them whenever primary or accent colors text; the
+ * raw --primary / --accent stay for fills and borders. themes.test.ts guards the ratios.
+ *
  * Theme scale (light → dark):
  *   01 · Plâtre Blanc      light   Mediterranean white plaster, sage, linen
  *   02 · Sable Terracotta  light   Warm sand, terracotta, tadelakt
@@ -32,6 +36,8 @@
   --muted-foreground: #655038;
   --accent: #a07840;
   --accent-foreground: #f4efe6;
+  --primary-text: #566a4c;
+  --accent-text: #7f5f32;
   --destructive: #b84030;
   --destructive-foreground: #f4efe6;
   --border: rgba(107, 128, 96, 0.2);
@@ -106,6 +112,8 @@
   --muted-foreground: #7a5c3a;
   --accent: #5a6b30;
   --accent-foreground: #f5ead8;
+  --primary-text: #ac3f25;
+  --accent-text: #59692f;
   --destructive: #a03020;
   --destructive-foreground: #f5ead8;
   --border: rgba(196, 71, 42, 0.16);
@@ -180,6 +188,8 @@
   --muted-foreground: #a89070;
   --accent: #9b6240;
   --accent-foreground: #f0e2c8;
+  --primary-text: #c8963e;
+  --accent-text: #b8865a;
   --destructive: #b05a3a;
   --destructive-foreground: #f0e2c8;
   --border: rgba(200, 150, 62, 0.16);
@@ -254,6 +264,8 @@
   --muted-foreground: #b08870;
   --accent: #c08030;
   --accent-foreground: #e8d4b8;
+  --primary-text: #d0645a;
+  --accent-text: #c08030;
   --destructive: #782020;
   --destructive-foreground: #e8d4b8;
   --border: rgba(146, 40, 40, 0.22);

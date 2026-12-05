@@ -16,10 +16,7 @@ export function CatalogList({ items, prefix, className }: CatalogListProps) {
           key={item}
           className="grid grid-cols-[3.5rem_1fr] gap-3 border-t border-(--border-strong) py-3"
         >
-          <span
-            className="pt-0.5 font-mono text-[9px] tracking-[0.12em] text-accent uppercase"
-            aria-hidden="true"
-          >
+          <span className="pt-0.5 type-meta text-accent-text" aria-hidden="true">
             {prefix} {toOrdinal(index)}
           </span>
           <span className="text-sm leading-relaxed">{item}</span>

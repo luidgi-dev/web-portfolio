@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent px-6 font-mono text-[10px] tracking-widest uppercase transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40',
+  'inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent px-6 type-control transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40',
   {
     variants: {
       variant: {
@@ -12,12 +12,12 @@ const buttonVariants = cva(
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
         destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
         outline:
-          'border-border bg-transparent text-foreground hover:border-primary/40 hover:text-primary',
+          'border-border bg-transparent text-foreground hover:border-primary/40 hover:text-primary-text',
         ghost: 'text-foreground hover:bg-accent hover:text-accent-foreground',
       },
       size: {
         default: 'px-6',
-        sm: 'min-h-[36px] px-4 text-[9px]',
+        sm: 'min-h-[36px] px-4',
         lg: 'min-h-[48px] px-8',
       },
     },

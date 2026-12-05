@@ -16,9 +16,7 @@ export async function ContactCard() {
         <p className="font-display text-lg font-bold tracking-tight leading-snug md:text-xl">
           {t('contactHeadline')}
         </p>
-        <p className="mt-2 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">
-          {t('contactHint')}
-        </p>
+        <p className="mt-2 type-meta text-muted-foreground">{t('contactHint')}</p>
         <ContactTiles className="mt-4" />
       </div>
     </BentoCard>

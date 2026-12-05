@@ -39,14 +39,12 @@ export async function ProfessionalWorkCard() {
         <div className="mt-5 grid gap-5 md:grid-cols-2">
           {CASES.map((item) => (
             <article key={item.label} className="border-t border-border pt-3">
-              <h3 className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
-                {t(item.label)}
-              </h3>
+              <h3 className="type-meta text-muted-foreground">{t(item.label)}</h3>
               <p className="mt-2 font-sans text-sm leading-relaxed text-foreground/90">
                 {t(item.body)}
               </p>
               {'badge' in item ? (
-                <p className="mt-3 flex items-center gap-2 font-mono text-[9px] tracking-widest text-muted-foreground uppercase">
+                <p className="mt-3 flex items-center gap-2 type-meta text-muted-foreground">
                   <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
                   {t(item.badge)}
                 </p>
@@ -60,7 +58,7 @@ export async function ProfessionalWorkCard() {
         >
           {experienceStats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse justify-end">
-              <dt className="mt-1 font-sans text-[11px] leading-snug text-muted-foreground">
+              <dt className="mt-1 font-sans text-xs leading-snug text-muted-foreground">
                 {t(stat.label)}
               </dt>
               <dd className="font-display text-2xl font-bold tracking-tight">

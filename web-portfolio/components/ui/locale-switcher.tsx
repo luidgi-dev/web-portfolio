@@ -53,10 +53,10 @@ export function LocaleSwitcher() {
               index > 0 && 'border-t border-border',
               isActive
                 ? 'lang-toggle-active text-primary-foreground'
-                : 'bg-transparent text-muted-foreground opacity-50 hover:bg-muted/40 hover:text-foreground hover:opacity-100'
+                : 'bg-transparent text-muted-foreground hover:bg-muted/40 hover:text-foreground'
             )}
           >
-            <span className="font-mono text-[8px] tracking-[0.12em]">{codeLabel}</span>
+            <span className="type-meta">{codeLabel}</span>
             <span className={cn('font-sans text-sm', isActive ? 'font-medium' : 'font-normal')}>
               {endonym}
             </span>

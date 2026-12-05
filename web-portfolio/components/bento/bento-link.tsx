@@ -12,12 +12,12 @@ export function BentoLink({ href, children, external = false, className }: Bento
     <a
       href={href}
       className={cn(
-        'group inline-flex items-center gap-2 text-foreground/80 transition-colors hover:text-primary',
+        'group inline-flex items-center gap-2 text-foreground/80 transition-colors hover:text-primary-text',
         className
       )}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
-      <span className="font-mono text-[9px] tracking-widest uppercase">{children}</span>
+      <span className="type-control">{children}</span>
       <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
         →
       </span>

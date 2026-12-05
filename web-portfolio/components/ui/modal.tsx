@@ -62,11 +62,7 @@ function ModalContent({
       >
         <header className="flex shrink-0 items-start justify-between gap-4 px-6 pt-8 pb-4 md:px-10 md:pt-10">
           <div className="min-w-0">
-            {kicker ? (
-              <p className="mb-3 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">
-                {kicker}
-              </p>
-            ) : null}
+            {kicker ? <p className="mb-3 type-meta text-muted-foreground">{kicker}</p> : null}
             <DialogPrimitive.Title
               className={cn(
                 'font-display text-4xl leading-none font-bold tracking-tight md:text-[44px]',
@@ -88,7 +84,7 @@ function ModalContent({
           </div>
           <DialogPrimitive.Close
             aria-label={closeLabel}
-            className="modal-knob inline-flex size-11 shrink-0 items-center justify-center text-foreground/80 transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="modal-knob inline-flex size-11 shrink-0 items-center justify-center text-foreground/80 transition-colors hover:border-primary hover:text-primary-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <X className="size-5" aria-hidden="true" />
           </DialogPrimitive.Close>

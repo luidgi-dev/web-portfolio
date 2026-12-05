@@ -21,7 +21,7 @@ export function FlowDiagram({ steps, code }: FlowDiagramProps) {
           )}
         >
           <span
-            className="font-mono text-[9px] tracking-[0.12em] text-foreground/70"
+            className="font-mono text-[11px] tracking-[0.1em] text-foreground/70"
             aria-hidden="true"
           >
             {itemCode(code, index)}

@@ -50,6 +50,7 @@ export async function StriveCard() {
         <CaseStudyCta />
       </div>
       <CaseStudyModal
+        study="strive"
         openLabel={t('striveOpenLabel')}
         title={content.title}
         kicker={tCaseStudy('kicker', { number, type: content.type })}

@@ -70,6 +70,7 @@ export async function ProfessionalWorkCard() {
         <CaseStudyCta />
       </div>
       <CaseStudyModal
+        study="professional-work"
         openLabel={t('professionalOpenLabel')}
         title={t('professionalWorkTitle')}
         kicker={tCaseStudy('workKicker')}

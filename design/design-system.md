@@ -327,12 +327,15 @@ Reusable overlay at [`web-portfolio/components/ui/modal.tsx`](../web-portfolio/c
 | Mat | hairline `border-border` inset 12px (`before:inset-3`), like the mat of a framed print |
 | Backdrop | `bg-background/60` + lamp glow (radial `--glow-color-strong` from the top) + `backdrop-blur-md` |
 | Motion | opacity + drop from `-10px`, `duration-200 ease-out`, mirrored on exit |
-| Header | optional DM Mono kicker, Playfair title, Playfair italic tagline; no divider line |
+| Bar | fixed, 64px: optional DM Mono kicker and the close knob. Once the large title has scrolled away, the title takes the place of the kicker, on one line |
+| Header | Playfair title and Playfair italic tagline; scrolls away with the content. Its height never changes, so short chapters do not jump |
 | Close | round knob, `.modal-knob` in `materials.css` (concentric ring, inset highlight) |
 | Ornament | none: the inner mat is the decoration |
 | Layering | `z-40`, below the noise grain (`z-50`) so the texture stays on top |
 
-**Tabs** ([`ui/tabs.tsx`](../web-portfolio/components/ui/tabs.tsx)): folder tabs. The active tab merges with the `bg-card` surface below it, so they assume a card surface (add a variant before using them elsewhere). Chapters are numbered `01`, `02` in `text-accent` and marked `aria-hidden`, so tab names stay clean for screen readers. Panels fade in on switch (`animate-in fade-in-0 slide-in-from-bottom-1`).
+**Tabs** ([`ui/tabs.tsx`](../web-portfolio/components/ui/tabs.tsx)): folder tabs. The active tab merges with the `bg-card` surface below it, so they assume a card surface (add a variant before using them elsewhere). Chapters are numbered `01`, `02` in `text-accent-text` and marked `aria-hidden`, so tab names stay clean for screen readers. Panels fade in on switch (`animate-in fade-in-0 slide-in-from-bottom-1`). In a case study the list is sticky under the bar: its baseline is the hairline the content slides under. Switching chapters while scrolled starts the new one at its first line.
+
+**Links:** `?study=strive`, `?study=portfolio` and `?study=professional-work` open a case study directly (`bento/case-study-modal.tsx`, `lib/study-link.ts`). Opening adds a history entry, so the back button closes the modal.
 
 **Project CTA:** `.project-plaque` in `materials.css` (`--project-gradient`, `--project-text`, `--project-border`). It carries the project's own color, which is why it is allowed to be a filled button.
 

@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 import { PortfolioCaseStudy } from './portfolio-case-study';
+import { ThemeProvider } from '@/components/theme-provider';
 import { projects, type Locale } from '@/lib/projects';
 import { themes } from '@/lib/themes';
 import enMessages from '@/messages/en.json';
@@ -13,7 +14,9 @@ const messages = { en: enMessages, fr: frMessages };
 function renderCaseStudy(locale: Locale = 'en') {
   render(
     <NextIntlClientProvider locale={locale} messages={messages[locale]}>
-      <PortfolioCaseStudy meta={meta} content={content[locale]} />
+      <ThemeProvider>
+        <PortfolioCaseStudy meta={meta} content={content[locale]} />
+      </ThemeProvider>
     </NextIntlClientProvider>
   );
 }
@@ -43,12 +46,24 @@ describe('PortfolioCaseStudy', () => {
     renderCaseStudy();
 
     const panel = screen.getByRole('tabpanel');
-    expect(within(panel).getByText(content.en.overview.lead)).toBeInTheDocument();
+    expect(
+      within(panel).getByRole('heading', { name: content.en.overview.heading })
+    ).toBeInTheDocument();
     expect(within(panel).getByText('github.com')).toBeInTheDocument();
 
     const codeLink = within(panel).getByRole('link', { name: /View the code/ });
     expect(codeLink).toHaveAttribute('href', 'https://github.com/luidgi-dev/web-portfolio');
     expect(codeLink).toHaveAttribute('target', '_blank');
+  });
+
+  it('opens on the room behind the default ambiance', () => {
+    renderCaseStudy();
+
+    const { alt } = content.en.design.ambiances.items['theme-03'];
+    const plate = within(screen.getByRole('tabpanel')).getByRole('figure');
+    expect(within(plate).getByRole('img', { name: alt })).toBeInTheDocument();
+    expect(plate).toHaveTextContent('03 · Amber Chocolate');
+    expect(plate).toHaveTextContent(/Photo: .+, Pexels/);
   });
 
   it('shows each ambiance with its photo, credit and own palette', () => {
@@ -57,7 +72,9 @@ describe('PortfolioCaseStudy', () => {
     const panel = openChapter('Design');
     const { ambiances } = content.en.design;
     for (const theme of themes) {
-      const plate = within(panel).getByText(`${theme.number} · ${theme.nameEn}`).closest('figure')!;
+      const plate = within(panel)
+        .getByText(`${theme.number} · ${theme.nameEn}`, { selector: 'figcaption *' })
+        .closest('figure')!;
       expect(within(plate).getByRole('img', { name: ambiances.items[theme.id].alt })).toBeVisible();
       expect(plate).toHaveTextContent(ambiances.items[theme.id].caption);
       expect(plate).toHaveTextContent(/Photo: .+, Pexels/);
@@ -78,8 +95,7 @@ describe('PortfolioCaseStudy', () => {
     expect(within(panel).getByText('Joost Schmidt, 1923, public domain')).toBeInTheDocument();
     expect(within(panel).getByRole('navigation', { name: 'Get in touch' })).toBeInTheDocument();
     expect(within(panel).getByText('/404')).toBeInTheDocument();
-    // The paint chips show Engineering figures, coded as in the Engineering chapter.
-    expect(within(panel).getByText('03-A')).toBeInTheDocument();
+    expect(within(panel).getByRole('radiogroup', { name: 'Ambiances' })).toBeInTheDocument();
   });
 
   it('shows each dropped direction next to the reference it came from', () => {
@@ -116,7 +132,9 @@ describe('PortfolioCaseStudy', () => {
       expect(screen.getByRole('tab', { name })).toBeInTheDocument();
     }
     const panel = openChapter('Design');
-    expect(within(panel).getByText('01 · Plâtre Blanc')).toBeInTheDocument();
+    expect(
+      within(panel).getByText('01 · Plâtre Blanc', { selector: 'figcaption *' })
+    ).toBeInTheDocument();
     expect(within(panel).getAllByText(/Photo : .+, Pexels/).length).toBeGreaterThan(0);
   });
 });

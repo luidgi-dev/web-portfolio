@@ -1,22 +1,21 @@
 import type { ReactNode } from 'react';
-import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { ContactTiles } from '@/components/bento/contact-tiles';
 import { BreezeBlockSunlight } from '@/components/bento/decor/breeze-block-sunlight';
 import { bodyText } from '@/components/case-study/case-study-shell';
-import { ChapterHeading, type ChapterInfo } from '@/components/case-study/chapter-heading';
+import { ChapterHeading } from '@/components/case-study/chapter-heading';
 import { Plate } from '@/components/case-study/figure-plate';
 import {
   ambiancePhotos,
   directionShots,
   pairPhotos,
-  type Photo,
 } from '@/components/case-study/portfolio-visuals';
-import { SampleChips } from '@/components/case-study/sample-chips';
+import { PhotoFrame, usePhotoCredit } from '@/components/case-study/photo-frame';
 import { SectionLabel } from '@/components/case-study/section-label';
 import { ThemePalette } from '@/components/case-study/theme-palette';
 import { ErrorPoster } from '@/components/error/error-poster';
-import type { DirectionId, PairId, PortfolioContent, Stat } from '@/lib/projects';
+import { ThemeSelector } from '@/components/ui/theme-selector';
+import type { DirectionId, PairId, PortfolioContent } from '@/lib/projects';
 import { themeName, themes } from '@/lib/themes';
 import { cn, toOrdinal } from '@/lib/utils';
 
@@ -24,24 +23,15 @@ import { cn, toOrdinal } from '@/lib/utils';
 const pairRow = 'grid gap-5 md:grid-cols-2';
 
 interface DesignChapterProps {
-  chapter: ChapterInfo;
   design: PortfolioContent['design'];
-  // Figures from another chapter, shown on the paint chips they inspired, with
-  // that chapter's code so each chip reads the same in both places.
-  chips: { items: Stat[]; code: string };
 }
 
-export function DesignChapter({ chapter, design, chips }: DesignChapterProps) {
+export function DesignChapter({ design }: DesignChapterProps) {
   const t = useTranslations('CaseStudy');
   const locale = useLocale();
   const { references, ambiances, pairs, dropped } = design;
   const figureLabel = (index: number) => `${t('figureLabel')} ${toOrdinal(index)}`;
-  const credit = (photo: Photo) => {
-    if (!photo.credit) return null;
-    return photo.credit === 'public-domain'
-      ? t('posterCredit')
-      : t('photoCredit', { name: photo.credit.pexels });
-  };
+  const credit = usePhotoCredit();
 
   // Each reference next to the component it led to, rendered live in the current ambiance.
   const live: Record<PairId, { frame: string; component: ReactNode }> = {
@@ -76,7 +66,11 @@ export function DesignChapter({ chapter, design, chips }: DesignChapterProps) {
     },
     paintChips: {
       frame: 'aspect-[4/3]',
-      component: <SampleChips items={chips.items} code={chips.code} className="md:grid-cols-2" />,
+      component: (
+        <div className="grid content-center rounded-[2px] border border-border bg-card p-4">
+          <ThemeSelector />
+        </div>
+      ),
     },
   };
   // Keys come from code, so the order and the set of figures are the same in every locale.
@@ -122,7 +116,7 @@ export function DesignChapter({ chapter, design, chips }: DesignChapterProps) {
       </div>
 
       <div className="mt-12">
-        <ChapterHeading chapter={chapter}>{pairs.heading}</ChapterHeading>
+        <ChapterHeading>{pairs.heading}</ChapterHeading>
         <p className={cn('mt-6 max-w-3xl', bodyText)}>{pairs.body}</p>
         <div className="mt-8 grid gap-10">
           {pairIds.map((id, index) => (
@@ -188,27 +182,5 @@ function Captioned({ caption, credit }: { caption: string; credit: string | null
       {caption}
       {credit && <span className="ml-1.5 text-muted-foreground">{credit}</span>}
     </>
-  );
-}
-
-interface PhotoFrameProps {
-  photo: Photo;
-  alt: string;
-  className: string;
-  sizes: string;
-}
-
-function PhotoFrame({ photo, alt, className, sizes }: PhotoFrameProps) {
-  return (
-    <div className={cn('overflow-hidden rounded-[2px] border border-border', className)}>
-      <Image
-        src={photo.src}
-        alt={alt}
-        width={photo.width}
-        height={photo.height}
-        sizes={sizes}
-        className={cn('size-full object-cover', photo.position)}
-      />
-    </div>
   );
 }

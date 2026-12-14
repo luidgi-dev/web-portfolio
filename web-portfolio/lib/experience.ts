@@ -16,8 +16,7 @@ export interface ExperienceProject {
 // ProjectContent.
 export interface ExperienceContent {
   overview: {
-    problem: string;
-    lead: string;
+    heading: string;
     paragraphs: string[];
     facts: { role: string; timeline: string; teams: string; stack: string };
   };
@@ -27,12 +26,12 @@ export interface ExperienceContent {
     delivery: TitledItem;
     choices: { heading: string; items: TitledItem[] };
   };
-  // Shown as one numbered list.
   takeaways: TitledItem[];
 }
 
 // Counts as numbers so each locale gets its own separator (1,100 in EN, 1 100 in FR).
-// The card and the detail modal both read them; labels are HomePage messages.
+// Read by the card only: the modal quotes them in its result texts, and a content test
+// checks that both agree. Labels are HomePage messages.
 export const experienceStats = [
   { value: 1100, suffix: '+', label: 'professionalStatOrders' },
   { value: 1500, prefix: '~', label: 'professionalStatMessages' },

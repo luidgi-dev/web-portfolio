@@ -39,7 +39,7 @@ describe('StriveCaseStudy', () => {
 
     const panel = screen.getByRole('tabpanel');
     const { overview } = content.en;
-    expect(within(panel).getByText(overview.lead)).toBeInTheDocument();
+    expect(within(panel).getByRole('heading', { name: overview.heading })).toBeInTheDocument();
 
     const terms = within(panel)
       .getAllByRole('term')
@@ -53,7 +53,7 @@ describe('StriveCaseStudy', () => {
     expect(liveLink).toHaveAttribute('target', '_blank');
   });
 
-  it('lists the three pillars as headed steps', () => {
+  it('lists the three pillars under their heading', () => {
     renderCaseStudy();
 
     const panel = screen.getByRole('tabpanel');
@@ -107,15 +107,17 @@ describe('StriveCaseStudy', () => {
         expect(within(panel).getByText(tech)).toBeInTheDocument();
       }
     }
-    engineering.numbers.forEach((number, index) => {
+    for (const number of engineering.numbers) {
       expect(within(panel).getByText(number.label)).toBeInTheDocument();
       expect(within(panel).getByText(number.note)).toBeInTheDocument();
-      expect(within(panel).getByText(`03-${'ABCD'[index]}`)).toBeInTheDocument();
-    });
+    }
+    // Only the pipeline is a sequence, so only its steps are numbered.
+    for (const numeral of ['1', '2', '3', '4']) {
+      expect(within(panel).getAllByText(numeral)).toHaveLength(1);
+    }
     expect(
       within(panel).getByRole('heading', { name: engineering.pipeline.heading })
     ).toBeInTheDocument();
-    expect(within(panel).getByText('Chapter 03 · Engineering')).toBeInTheDocument();
   });
 
   it('tells the build log with numbers, the rebuild and the lessons', () => {
@@ -123,16 +125,14 @@ describe('StriveCaseStudy', () => {
 
     const panel = openChapter('Build log');
     const { buildLog } = content.en;
-    buildLog.stats.forEach((stat, index) => {
+    for (const stat of buildLog.stats) {
       expect(within(panel).getByText(stat.value)).toBeInTheDocument();
       expect(within(panel).getByText(stat.note)).toBeInTheDocument();
-      expect(within(panel).getByText(`04-${'ABCD'[index]}`)).toBeInTheDocument();
-    });
+    }
     expect(within(panel).getByText(buildLog.story.quote)).toBeInTheDocument();
-    buildLog.results.forEach((result, index) => {
+    for (const result of buildLog.results) {
       expect(within(panel).getByText(result)).toBeInTheDocument();
-      expect(within(panel).getByText(`No. 0${index + 1}`)).toBeInTheDocument();
-    });
+    }
     for (const lesson of buildLog.lessons) {
       expect(within(panel).getByRole('heading', { name: lesson.title })).toBeInTheDocument();
     }
@@ -144,6 +144,6 @@ describe('StriveCaseStudy', () => {
     for (const name of ['Aperçu', 'Produit', 'Technique', 'Journal de bord']) {
       expect(screen.getByRole('tab', { name })).toBeInTheDocument();
     }
-    expect(screen.getByText(content.fr.overview.lead)).toBeInTheDocument();
+    expect(screen.getByText(content.fr.overview.heading)).toBeInTheDocument();
   });
 });

@@ -2,39 +2,42 @@ import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { bodyText } from '@/components/case-study/case-study-shell';
 import { CatalogList } from '@/components/case-study/catalog-list';
-import { ChapterHeading, type ChapterInfo } from '@/components/case-study/chapter-heading';
+import { ChapterHeading } from '@/components/case-study/chapter-heading';
 import { PullQuote } from '@/components/case-study/pull-quote';
-import { SampleChips } from '@/components/case-study/sample-chips';
+import { FigureList } from '@/components/case-study/figure-list';
 import { SectionLabel } from '@/components/case-study/section-label';
-import { Steps } from '@/components/case-study/steps';
+import { TitledProse } from '@/components/case-study/titled-items';
 import type { ProjectContent } from '@/lib/projects';
 import { cn } from '@/lib/utils';
 
 interface BuildLogChapterProps {
-  chapter: ChapterInfo;
   buildLog: ProjectContent['buildLog'];
   // The visual under each before and after caption, drawn by the project.
   evidence: Record<'before' | 'after', ReactNode>;
 }
 
-export function BuildLogChapter({ chapter, buildLog, evidence }: BuildLogChapterProps) {
+export function BuildLogChapter({ buildLog, evidence }: BuildLogChapterProps) {
   const t = useTranslations('CaseStudy');
 
   return (
     <>
-      <SectionLabel>{t('inNumbers')}</SectionLabel>
-      <SampleChips items={buildLog.stats} code={chapter.number} className="mt-3" />
-      <div className="mt-12">
-        <SectionLabel>{t('whereItStands')}</SectionLabel>
-        <CatalogList items={buildLog.results} prefix={t('itemPrefix')} className="mt-3" />
+      <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
+        <div>
+          <SectionLabel>{t('inNumbers')}</SectionLabel>
+          <FigureList items={buildLog.stats} className="mt-3" />
+        </div>
+        <div>
+          <SectionLabel>{t('whereItStands')}</SectionLabel>
+          <CatalogList items={buildLog.results} className="mt-3" />
+        </div>
       </div>
       <div className="mt-12">
         <SectionLabel>{t('lessons')}</SectionLabel>
-        <Steps items={buildLog.lessons} className="mt-4 sm:grid-cols-2 lg:grid-cols-4" />
+        <TitledProse as="h4" items={buildLog.lessons} className="mt-4" />
       </div>
       <div className="mt-12 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
         <div>
-          <ChapterHeading chapter={chapter}>{buildLog.story.heading}</ChapterHeading>
+          <ChapterHeading>{buildLog.story.heading}</ChapterHeading>
           {buildLog.story.paragraphs.map((paragraph) => (
             <p key={paragraph} className={cn('mt-5', bodyText)}>
               {paragraph}

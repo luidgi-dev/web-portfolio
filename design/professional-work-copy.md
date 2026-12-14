@@ -10,17 +10,15 @@ Facts used, from Luidgi on 2026-11-02: permanent contract since August 2024, hir
 
 ## 01 · Overview
 
-**problem**
-- EN: Orders were tracked in spreadsheets, and reminders with payment links went out partly by hand.
-- FR : Les commandes étaient suivies dans des tableurs, et les relances avec lien de paiement partaient en partie à la main.
-
-**lead**
-- EN: I build the tools that customer service and logistics use every day, mostly in Python and Next.js.
-- FR : Je construis les outils que le service client et la logistique utilisent au quotidien, surtout en Python et Next.js.
+**heading** (2026-12-14, LUI-257)
+- EN: Internal tools for customer service and logistics
+- FR : Des outils internes pour le service client et la logistique
 
 **paragraphs**
-1. EN: I gather their needs, train users on each new version, and keep everything running. We are about six developers, each working with a few teams.
-   FR : Je recueille leurs besoins, je forme les utilisateurs à chaque nouvelle version et je m'assure que tout tourne. On est environ six développeurs, chacun avec quelques équipes.
+1. EN: Orders were tracked in spreadsheets, and reminders with payment links went out partly by hand. I build the tools that replace that work, mostly in Python and Next.js.
+   FR : Les commandes étaient suivies dans des tableurs, et les relances avec lien de paiement partaient en partie à la main. Je construis les outils qui prennent le relais, surtout en Python et Next.js.
+2. EN: I gather each team's needs, train users on each new version, and keep everything running. We are about six developers, each working with a few teams.
+   FR : Je recueille les besoins des équipes, je forme les utilisateurs à chaque nouvelle version et je m'assure que tout tourne. On est environ six développeurs, chacun avec quelques équipes.
 
 **facts**
 - role: EN Developer in a team of about six · FR Développeur dans une équipe d'environ six
@@ -118,7 +116,7 @@ Same shape for each project: problem, what I built, result.
 - EN: I come from a general engineering school (ESTIA), with some Python and Java. Here I learned the job end to end: the need, the spec, the code, tests, CI, deployment, maintenance.
 - FR : Je viens d'une école d'ingénieur généraliste (ESTIA), avec des bases en Python et Java. Ici, j'ai appris le métier de bout en bout : le besoin, la spec, le code, les tests, la CI, le déploiement, la maintenance.
 
-**learned.points** (the modal lists learned, these two points, then today as four numbered items)
+**learned.points** (the modal lists learned, these two points, then today as four items, unnumbered)
 1. EN Working with business teams: Customer service and logistics describe a need in their own words. I learned to turn their requests into a spec, then train them on each new version.
    FR Travailler avec les équipes métier : Le service client et la logistique décrivent un besoin avec leurs mots. J'ai appris à transformer leurs demandes en spec, puis à les former à chaque nouvelle version.
 2. EN Running what I ship: A job that stops means a customer without their payment link. That is why every sensitive job now has checks and an alert, and why a third of my time goes to monitoring.

@@ -1,14 +1,11 @@
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { bodyText, CaseStudyShell } from '@/components/case-study/case-study-shell';
-import { ChapterHeading, type ChapterInfo } from '@/components/case-study/chapter-heading';
+import { ChapterHeading } from '@/components/case-study/chapter-heading';
 import { Plate } from '@/components/case-study/figure-plate';
 import { FlowDiagram } from '@/components/case-study/flow-diagram';
-import { OverviewIntro } from '@/components/case-study/overview-intro';
-import { SampleChips } from '@/components/case-study/sample-chips';
-import { SectionLabel } from '@/components/case-study/section-label';
-import { Steps } from '@/components/case-study/steps';
-import { experienceStats, formatStat, type ExperienceContent } from '@/lib/experience';
-import type { TitledItem } from '@/lib/projects';
+import { OverviewFactStrip, OverviewText } from '@/components/case-study/overview-intro';
+import { TitledProse, TitledRows } from '@/components/case-study/titled-items';
+import type { ExperienceContent } from '@/lib/experience';
 import { cn, toOrdinal } from '@/lib/utils';
 
 const projectRows = ['problem', 'built', 'result'] as const;
@@ -24,31 +21,33 @@ export function ProfessionalWorkStudy({ content }: { content: ExperienceContent 
           value: 'overview',
           label: 'tabOverview',
           render: () => (
-            <OverviewIntro
-              overview={overview}
-              facts={[
-                { label: t('factRole'), value: overview.facts.role },
-                { label: t('factTimeline'), value: overview.facts.timeline },
-                { label: t('factTeams'), value: overview.facts.teams },
-                { label: t('stack'), value: overview.facts.stack },
-              ]}
-            />
+            <>
+              <OverviewFactStrip
+                facts={[
+                  { label: t('factRole'), value: overview.facts.role },
+                  { label: t('factTimeline'), value: overview.facts.timeline },
+                  { label: t('factTeams'), value: overview.facts.teams },
+                  { label: t('stack'), value: overview.facts.stack },
+                ]}
+              />
+              <OverviewText overview={overview} className="mt-10 max-w-3xl" />
+            </>
           ),
         },
         {
           value: 'projects',
           label: 'tabProjects',
-          render: (chapter) => <ProjectsChapter chapter={chapter} projects={projects} />,
+          render: () => <ProjectsChapter projects={projects} />,
         },
         {
           value: 'method',
           label: 'tabMethod',
-          render: (chapter) => (
+          render: () => (
             <>
               <TitledProse items={[method.planning, method.delivery]} />
               <div className="mt-12">
-                <ChapterHeading chapter={chapter}>{method.choices.heading}</ChapterHeading>
-                <Steps items={method.choices.items} className="mt-8 lg:grid-cols-3" />
+                <ChapterHeading>{method.choices.heading}</ChapterHeading>
+                <TitledRows items={method.choices.items} className="mt-6" />
               </div>
             </>
           ),
@@ -56,45 +55,29 @@ export function ProfessionalWorkStudy({ content }: { content: ExperienceContent 
         {
           value: 'takeaways',
           label: 'tabTakeaways',
-          render: (chapter) => (
-            <>
-              {/* Keeps the heading order (dialog h2, then h3) above the step titles. */}
-              <h3 className="sr-only">{chapter.name}</h3>
-              <Steps items={takeaways} className="sm:grid-cols-2" />
-            </>
-          ),
+          render: () => <TitledProse items={takeaways} />,
         },
       ]}
     />
   );
 }
 
-interface ProjectsChapterProps {
-  chapter: ChapterInfo;
-  projects: ExperienceContent['projects'];
-}
-
-function ProjectsChapter({ chapter, projects }: ProjectsChapterProps) {
+function ProjectsChapter({ projects }: { projects: ExperienceContent['projects'] }) {
   const t = useTranslations('CaseStudy');
-  const tHome = useTranslations('HomePage');
-  const format = useFormatter();
-  const stats = experienceStats.map((stat) => ({
-    value: formatStat(stat, (value) => format.number(value)),
-    label: tHome(stat.label),
-  }));
 
   // Figures are numbered across the chapter, skipping projects without a flow.
   const flows = projects.filter((project) => project.flow);
 
   return (
     <>
-      <SectionLabel>{t('inNumbers')}</SectionLabel>
-      <SampleChips items={stats} code={chapter.number} className="mt-3" />
       {projects.map((project) => {
         const figure = toOrdinal(flows.indexOf(project));
 
         return (
-          <article key={project.title} className="mt-12 border-t border-border pt-8">
+          <article
+            key={project.title}
+            className="mt-12 border-t border-border pt-8 first:mt-0 first:border-t-0 first:pt-0"
+          >
             <h3 className="font-display text-2xl leading-tight font-bold tracking-tight md:text-3xl">
               {project.title}
             </h3>
@@ -109,7 +92,7 @@ function ProjectsChapter({ chapter, projects }: ProjectsChapterProps) {
             {project.flow ? (
               <div className="mt-8">
                 <Plate label={`${t('figureLabel')} ${figure}`} caption={project.flow.caption}>
-                  <FlowDiagram steps={project.flow.steps} code={`F${figure}`} />
+                  <FlowDiagram steps={project.flow.steps} />
                 </Plate>
               </div>
             ) : null}
@@ -117,20 +100,5 @@ function ProjectsChapter({ chapter, projects }: ProjectsChapterProps) {
         );
       })}
     </>
-  );
-}
-
-function TitledProse({ items }: { items: TitledItem[] }) {
-  return (
-    <div className="grid gap-10 md:grid-cols-2 lg:gap-14">
-      {items.map((item) => (
-        <section key={item.title}>
-          <h3 className="font-display text-2xl leading-tight font-bold tracking-tight">
-            {item.title}
-          </h3>
-          <p className={cn('mt-3', bodyText)}>{item.body}</p>
-        </section>
-      ))}
-    </div>
   );
 }

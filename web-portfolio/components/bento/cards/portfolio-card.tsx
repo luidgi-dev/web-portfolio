@@ -14,7 +14,7 @@ export async function PortfolioCard() {
     getTranslations('CaseStudy'),
     getLocale(),
   ]);
-  const { meta, content, number } = getProject('portfolio', locale);
+  const { meta, content } = getProject('portfolio', locale);
 
   return (
     <BentoCard
@@ -70,7 +70,7 @@ export async function PortfolioCard() {
         study="portfolio"
         openLabel={t('portfolioOpenLabel')}
         title={content.title}
-        kicker={tCaseStudy('kicker', { number, type: content.type })}
+        kicker={tCaseStudy('kicker', { type: content.type })}
         description={content.tagline}
       >
         <PortfolioCaseStudy meta={meta} content={content} />

@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { bodyText, CaseStudyShell } from '@/components/case-study/case-study-shell';
 import { CatalogList } from '@/components/case-study/catalog-list';
-import { ChapterHeading, type ChapterInfo } from '@/components/case-study/chapter-heading';
+import { ChapterHeading } from '@/components/case-study/chapter-heading';
 import { BuildLogChapter } from '@/components/case-study/chapters/build-log-chapter';
 import { EngineeringChapter } from '@/components/case-study/chapters/engineering-chapter';
 import { OverviewChapter } from '@/components/case-study/chapters/overview-chapter';
@@ -30,30 +30,25 @@ export function StriveCaseStudy({ meta, content }: StriveCaseStudyProps) {
         {
           value: 'overview',
           label: 'tabOverview',
-          render: (chapter) => (
-            <OverviewChapter
-              chapter={chapter}
-              overview={overview}
-              link={{ href: meta.url, label: t('liveCta') }}
-            />
+          render: () => (
+            <OverviewChapter overview={overview} link={{ href: meta.url, label: t('liveCta') }} />
           ),
         },
         {
           value: 'product',
           label: 'tabProduct',
-          render: (chapter) => <ProductChapter chapter={chapter} meta={meta} product={product} />,
+          render: () => <ProductChapter meta={meta} product={product} />,
         },
         {
           value: 'engineering',
           label: 'tabEngineering',
-          render: (chapter) => <EngineeringChapter chapter={chapter} engineering={engineering} />,
+          render: () => <EngineeringChapter engineering={engineering} />,
         },
         {
           value: 'buildLog',
           label: 'tabBuildLog',
-          render: (chapter) => (
+          render: () => (
             <BuildLogChapter
-              chapter={chapter}
               buildLog={buildLog}
               evidence={{
                 before: <MomentumWindow {...momentumWindows.before} />,
@@ -68,12 +63,11 @@ export function StriveCaseStudy({ meta, content }: StriveCaseStudyProps) {
 }
 
 interface ProductChapterProps {
-  chapter: ChapterInfo;
   meta: ProjectMeta;
   product: StriveContent['product'];
 }
 
-function ProductChapter({ chapter, meta, product }: ProductChapterProps) {
+function ProductChapter({ meta, product }: ProductChapterProps) {
   const t = useTranslations('CaseStudy');
   const figureLabel = (index: number) => `${t('figureLabel')} ${toOrdinal(index)}`;
 
@@ -93,7 +87,7 @@ function ProductChapter({ chapter, meta, product }: ProductChapterProps) {
       </div>
       <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-14">
         <div>
-          <ChapterHeading chapter={chapter}>{product.insights.heading}</ChapterHeading>
+          <ChapterHeading>{product.insights.heading}</ChapterHeading>
           <p className={cn('mt-6', bodyText)}>{product.insights.body}</p>
         </div>
         <Plate label={figureLabel(meta.figures.length)} caption={product.insights.caption}>
@@ -102,7 +96,7 @@ function ProductChapter({ chapter, meta, product }: ProductChapterProps) {
       </div>
       <div className="mt-12">
         <SectionLabel>{t('alsoShipped')}</SectionLabel>
-        <CatalogList items={product.features} prefix={t('itemPrefix')} className="mt-3" />
+        <CatalogList items={product.features} className="mt-3" />
       </div>
     </>
   );

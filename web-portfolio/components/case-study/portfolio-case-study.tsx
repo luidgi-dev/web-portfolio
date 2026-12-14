@@ -1,13 +1,15 @@
 import Image from 'next/image';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { CaseStudyShell } from '@/components/case-study/case-study-shell';
 import { BuildLogChapter } from '@/components/case-study/chapters/build-log-chapter';
 import { EngineeringChapter } from '@/components/case-study/chapters/engineering-chapter';
 import { OverviewChapter } from '@/components/case-study/chapters/overview-chapter';
 import { DesignChapter } from '@/components/case-study/design-chapter';
-import { evidenceShots } from '@/components/case-study/portfolio-visuals';
+import { Plate } from '@/components/case-study/figure-plate';
+import { PhotoFrame, usePhotoCredit } from '@/components/case-study/photo-frame';
+import { ambiancePhotos, evidenceShots } from '@/components/case-study/portfolio-visuals';
 import type { PortfolioContent, ProjectMeta } from '@/lib/projects';
-import { toOrdinal } from '@/lib/utils';
+import { DEFAULT_THEME_ID, themeName, themes } from '@/lib/themes';
 
 interface PortfolioCaseStudyProps {
   meta: ProjectMeta;
@@ -17,8 +19,10 @@ interface PortfolioCaseStudyProps {
 export function PortfolioCaseStudy({ meta, content }: PortfolioCaseStudyProps) {
   const t = useTranslations('CaseStudy');
   const { overview, design, engineering, buildLog } = content;
-  // Engineering is the third chapter; its chips are coded 03-A, 03-B in both places.
-  const engineeringNumber = toOrdinal(2);
+  const locale = useLocale();
+  const credit = usePhotoCredit();
+  // The room behind the default ambiance, the first one a visitor sees.
+  const room = themes.find((theme) => theme.id === DEFAULT_THEME_ID)!;
   // The caption above each shot already describes it.
   const evidence = (key: keyof typeof evidenceShots) => (
     <Image
@@ -37,36 +41,41 @@ export function PortfolioCaseStudy({ meta, content }: PortfolioCaseStudyProps) {
         {
           value: 'overview',
           label: 'tabOverview',
-          render: (chapter) => (
+          render: () => (
             <OverviewChapter
-              chapter={chapter}
               overview={overview}
               link={{ href: meta.url, label: t('codeCta') }}
+              picture={
+                <Plate
+                  label={`${room.number} · ${themeName(room, locale)}`}
+                  caption={credit(ambiancePhotos[room.id])}
+                >
+                  <PhotoFrame
+                    photo={ambiancePhotos[room.id]}
+                    alt={design.ambiances.items[room.id].alt}
+                    className="aspect-[4/3] md:aspect-[4/5]"
+                    sizes="(min-width: 768px) 30vw, 90vw"
+                  />
+                </Plate>
+              }
             />
           ),
         },
         {
           value: 'design',
           label: 'tabDesign',
-          render: (chapter) => (
-            <DesignChapter
-              chapter={chapter}
-              design={design}
-              chips={{ items: engineering.numbers, code: engineeringNumber }}
-            />
-          ),
+          render: () => <DesignChapter design={design} />,
         },
         {
           value: 'engineering',
           label: 'tabEngineering',
-          render: (chapter) => <EngineeringChapter chapter={chapter} engineering={engineering} />,
+          render: () => <EngineeringChapter engineering={engineering} />,
         },
         {
           value: 'buildLog',
           label: 'tabBuildLog',
-          render: (chapter) => (
+          render: () => (
             <BuildLogChapter
-              chapter={chapter}
               buildLog={buildLog}
               evidence={{ before: evidence('before'), after: evidence('after') }}
             />

@@ -8,18 +8,16 @@ Facts used, checked on 2026-11-01: first commit 2026-07-04, 18 merged PRs, 69 te
 
 ## 01 · Overview
 
-**problem**
-- EN: I wanted a portfolio I had designed and built myself, down to the error pages.
-- FR : Je voulais un portfolio dessiné et codé par moi, jusqu'aux pages d'erreur.
-
-**lead**
-- EN: It started with a search for inspiration and four moodboards, before it became a website.
-- FR : Tout a commencé par une recherche d'inspiration et quatre moodboards, avant de devenir un site web.
+**heading** (2026-12-14, LUI-257)
+- EN: A look taken from mid-century interiors
+- FR : Un style tiré d'intérieurs mid-century
 
 **paragraphs**
-1. EN: I wanted one place that shows both sides of my work, the design and the code. It is written for recruiters and clients who have a few minutes: the projects, how I work, and a way to reach me.
+1. EN: It started with the mid-century architecture photos I kept saving from my feed. I designed and coded the site myself, from those references.
+   FR : Tout est parti des photos d'architecture mid-century que j'enregistrais au fil de mes scrolls. J'ai ensuite dessiné et codé le site moi-même, à partir de ces références.
+2. EN: I wanted one place that shows both sides of my work, the design and the code. It is written for recruiters and clients who have a few minutes: the projects, how I work, and a way to reach me.
    FR : Je voulais un seul endroit qui montre les deux côtés de mon travail, le design et le code. Il s'adresse aux recruteurs et aux clients qui ont quelques minutes : les projets, ma façon de travailler, et un moyen de me contacter.
-2. EN: Every visual decision is made in a design folder first: moodboards, references, then HTML mockups to compare directions. A component only gets built once its direction is settled.
+3. EN: Every visual decision is made in a design folder first: moodboards, references, then HTML mockups to compare directions. A component only gets built once its direction is settled.
    FR : Chaque décision visuelle se prend d'abord dans un dossier design : moodboards, références, puis maquettes HTML pour comparer les pistes. Un composant n'est codé qu'une fois sa direction arrêtée.
 
 **pillars.heading**: EN How it is built · FR Comment il est construit
@@ -73,7 +71,7 @@ Facts used, checked on 2026-11-01: first commit 2026-07-04, 18 merged PRs, 69 te
 2. Bauhaus. EN: The 404 page is drawn as a printed poster, with the shapes of the 1923 Bauhaus exhibition. FR : La page 404 est dessinée comme une affiche imprimée, avec les formes de l'exposition Bauhaus de 1923.
 3. Tiles. EN: The contact links are laid out like a tiled wall. FR : Les liens de contact sont posés comme un mur carrelé.
 4. Wood. EN: The teak surfaces on the site are CSS gradients that follow the grain of a real plank. FR : Les surfaces en teck du site sont des dégradés CSS qui suivent le fil d'une vraie planche.
-5. Paint chips. EN: The numbers in the case studies sit on paint chips, like a sample card from a hardware store. FR : Les chiffres des études de cas sont posés sur des échantillons de peinture, comme un nuancier de quincaillerie.
+5. Paint chips. EN: The ambiance picker: each palette is a paint sample, and the active one is punched like a card from a hardware store. FR : Le sélecteur d'ambiance : chaque palette est un échantillon de peinture, et celle qui est active est percée, comme dans un nuancier de quincaillerie.
 
 **dropped.heading**: EN Directions I dropped · FR Les pistes abandonnées
 

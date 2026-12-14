@@ -38,12 +38,12 @@ describe('ProfessionalWorkStudy', () => {
     expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
   });
 
-  it('opens on the lead and the four facts', () => {
+  it('opens on the heading and the four facts', () => {
     renderStudy();
 
     const panel = screen.getByRole('tabpanel');
     const { overview } = experience.en;
-    expect(within(panel).getByText(overview.lead)).toBeInTheDocument();
+    expect(within(panel).getByRole('heading', { name: overview.heading })).toBeInTheDocument();
     for (const [label, value] of [
       ['Role', overview.facts.role],
       ['Timeline', overview.facts.timeline],
@@ -55,13 +55,12 @@ describe('ProfessionalWorkStudy', () => {
     }
   });
 
-  it('shows the card figures, every project and the two flows', () => {
+  it('shows every project and the two flows, with no row of key figures', () => {
     renderStudy();
 
     const panel = openChapter('Projects');
-    for (const figure of ['1,100+', '~1,500', '~450', '4']) {
-      expect(within(panel).getByText(figure)).toBeInTheDocument();
-    }
+    // The figures are on the card and in each result: never as tiles here.
+    expect(within(panel).queryByText('1,100+')).not.toBeInTheDocument();
     for (const project of experience.en.projects) {
       expect(within(panel).getByRole('heading', { name: project.title })).toBeInTheDocument();
       expect(within(panel).getByText(project.result)).toBeInTheDocument();
@@ -74,12 +73,7 @@ describe('ProfessionalWorkStudy', () => {
       within(flows[1])
         .getAllByRole('listitem')
         .map((step) => step.textContent)
-    ).toEqual([
-      'F02-AOrder step',
-      'F02-BPython job on Cloud Run',
-      'F02-CEmail or text message',
-      'F02-DPayment link',
-    ]);
+    ).toEqual(['Order step', 'Python job on Cloud Run', 'Email or text message', 'Payment link']);
   });
 
   it('explains the method and the tool choices', () => {
@@ -88,29 +82,29 @@ describe('ProfessionalWorkStudy', () => {
     const panel = openChapter('Method');
     const { method } = experience.en;
     expect(within(panel).getByText(method.delivery.body)).toBeInTheDocument();
-    expect(within(panel).getByText('Chapter 03 · Method')).toBeInTheDocument();
     for (const choice of method.choices.items) {
       expect(within(panel).getByRole('heading', { name: choice.title })).toBeInTheDocument();
     }
   });
 
-  it('numbers the four takeaways', () => {
+  it('lists the four takeaways without numbering them', () => {
     renderStudy();
 
     const panel = openChapter('Takeaways');
-    const items = within(panel).getAllByRole('listitem');
-    expect(items).toHaveLength(4);
-    experience.en.takeaways.forEach((item, index) => {
-      expect(within(items[index]).getByText(String(index + 1))).toBeInTheDocument();
-      expect(within(items[index]).getByRole('heading', { name: item.title })).toBeInTheDocument();
-    });
+    const headings = within(panel).getAllByRole('heading', { level: 3 });
+    expect(headings.map((heading) => heading.textContent)).toEqual(
+      experience.en.takeaways.map((item) => item.title)
+    );
+    expect(within(panel).queryByText('1')).not.toBeInTheDocument();
   });
 
-  it('renders in French with French number formatting', () => {
+  it('renders in French', () => {
     renderStudy('fr');
 
     expect(screen.getByRole('tab', { name: 'Bilan' })).toBeInTheDocument();
     const panel = openChapter('Projets');
-    expect(within(panel).getByText(/^1\s100\+$/)).toBeInTheDocument();
+    expect(
+      within(panel).getByRole('heading', { name: experience.fr.projects[0].title })
+    ).toBeInTheDocument();
   });
 });

@@ -23,7 +23,7 @@ export function CaseStudyShell({ chapters }: { chapters: CaseStudyChapter[] }) {
 
   return (
     <Tabs defaultValue={chapters[0].value}>
-      <TabsList aria-label={t('tabsLabel')}>
+      <TabsList aria-label={t('tabsLabel')} className="sticky top-0 z-20 bg-card">
         {numbered.map(({ value, info }) => (
           <TabsTab key={value} value={value}>
             <span className="mr-2.5 type-meta text-accent-text" aria-hidden="true">

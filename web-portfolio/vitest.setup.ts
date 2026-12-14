@@ -20,3 +20,11 @@ vi.mock('next/navigation', () => ({
 vi.mock('next/image', () => ({
   default: (props: React.ImgHTMLAttributes<HTMLImageElement>) => React.createElement('img', props),
 }));
+
+// jsdom has no layout, so nothing ever scrolls out of view. Assigned, not stubbed, so a
+// test can stub its own and `vi.unstubAllGlobals()` restores this one.
+globalThis.IntersectionObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+} as unknown as typeof IntersectionObserver;

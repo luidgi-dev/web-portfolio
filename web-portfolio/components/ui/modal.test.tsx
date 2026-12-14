@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Modal, ModalContent, ModalTrigger } from './modal';
 
 function renderDialog() {
@@ -30,6 +30,10 @@ function openDialog() {
 }
 
 describe('Modal', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it('is closed by default', () => {
     renderDialog();
 
@@ -103,5 +107,29 @@ describe('Modal', () => {
 
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it('swaps the kicker for the title in the bar once the large title is out of view', () => {
+    let report: (entries: { isIntersecting: boolean }[]) => void = () => {};
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: typeof report) {
+          report = callback;
+        }
+        observe() {}
+        disconnect() {}
+      }
+    );
+    const { dialog } = openDialog();
+    const barTitle = dialog.querySelector('[data-slot="modal-bar-title"]');
+    const kicker = screen.getByText('Case study No. 01');
+
+    expect(barTitle).toHaveClass('opacity-0');
+    expect(kicker).not.toHaveClass('opacity-0');
+
+    act(() => report([{ isIntersecting: false }]));
+    expect(barTitle).not.toHaveClass('opacity-0');
+    expect(kicker).toHaveClass('opacity-0');
   });
 });

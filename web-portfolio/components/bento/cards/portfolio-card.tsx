@@ -67,6 +67,7 @@ export async function PortfolioCard() {
         <CaseStudyCta />
       </div>
       <CaseStudyModal
+        study="portfolio"
         openLabel={t('portfolioOpenLabel')}
         title={content.title}
         kicker={tCaseStudy('kicker', { number, type: content.type })}

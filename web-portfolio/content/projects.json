@@ -492,7 +492,7 @@
     "content": {
       "en": {
         "title": "This portfolio",
-        "tagline": "A bento grid with a design system of its own.",
+        "tagline": "A bento grid with a design system of its own",
         "summary": "From moodboards to production: design tokens, four mid-century palettes, English and French, tested and shipped through CI.",
         "type": "Personal work",
         "tags": ["Next.js", "Design system"],
@@ -738,7 +738,7 @@
       },
       "fr": {
         "title": "Ce portfolio",
-        "tagline": "Une grille bento avec son propre design system.",
+        "tagline": "Une grille bento avec son propre design system",
         "summary": "Des moodboards à la mise en ligne : design tokens, quatre palettes mid-century, anglais et français, testé et livré via CI.",
         "type": "Projet perso",
         "tags": ["Next.js", "Design system"],

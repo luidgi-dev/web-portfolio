@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { siteLinks } from '@/lib/site';
+import { cn } from '@/lib/utils';
 
 const linkClass =
   'inline-flex min-h-[44px] items-center font-sans text-xs text-foreground/80 transition-colors duration-200 hover:text-primary-text focus-visible:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none';
@@ -26,8 +27,8 @@ export function BauhausFooterNav() {
         {t('bauhausTerms')}
       </a>
       <Separator />
-      <span className={textClass}>© 2026</span>
-      <Separator />
+      <span className={cn(textClass, 'mr-2')}>© 2026</span>
+      {/* No dot before the credit: it wraps to its own line in FR and would leave one hanging. */}
       <span className="inline-flex items-center gap-x-1.5">
         <span className={textClass}>{t('bauhausBuiltBy')}</span>
         <a

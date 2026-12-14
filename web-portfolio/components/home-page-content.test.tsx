@@ -10,7 +10,7 @@ import frMessages from '@/messages/fr.json';
 vi.mock('@/components/bento/cards/hero-card', () => ({
   HeroCard: () => (
     <section data-testid="hero-card">
-      <h1>I build simple apps for everyday problems.</h1>
+      <h1>I build simple apps for everyday problems</h1>
     </section>
   ),
 }));

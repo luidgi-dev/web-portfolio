@@ -190,6 +190,8 @@ No UI text under 11px: small mono caps everywhere read as a template. Card label
 | Control (`type-control`) | `13px` | DM Sans | 500 | `0` |
 | Code | `0.75rem` | DM Mono | 400 | `0` |
 
+Paragraphs use `text-wrap: pretty` (base layer in `globals.css`), which avoids a single word alone on the last line where the browser supports it.
+
 ---
 
 ## Spacing & Layout
@@ -275,10 +277,10 @@ Two treatments, both in DM Sans `11px` medium, uppercase, `0.1em` tracking, `mut
 
 | Style | Mark | Source | Used on |
 |---|---|---|---|
-| `block` | name, then a hairline to the card edge | title block of an architectural drawing | static cards: About, Professional work, Stack |
-| `chip` | small `--primary` swatch, then the name | paint sample chip (`design/inspirations`) | interactive cards: Strive, Contact, Language, Ambiance |
+| `block` | name, then a hairline to the card edge | title block of an architectural drawing | static cards: Stack |
+| `chip` | small `--primary` swatch, then the name | paint sample chip (`design/inspirations`) | interactive cards: Strive, Portfolio, Professional work, Contact, Language, Ambiance |
 
-Not every cell has a label: the hero and the Bauhaus art name themselves. Never prefix a label with `//` or any code syntax.
+Not every cell has a label: the hero, the profile card (its heading is the job title) and the Bauhaus art name themselves. Never prefix a label with `//` or any code syntax.
 
 ### Tag / Chip
 
@@ -400,6 +402,16 @@ Composition of half-circles, solid rectangles, dividing lines. Palette: Mustard 
 </svg>
 ```
 
+The footer links sit in their own band under the art, never over it.
+
+### Slatted screen (Availability card)
+
+A wooden slatted panel fills the top of the card (`.atelier-material`, tokens `--material-atelier-*`). The text sits below it on the plain card surface, at body size: a full cell of slats with a caption on top read as filler.
+
+### Rooms and palettes (Portfolio card)
+
+Four interior photos, each above the palette taken from it (`ThemePalette`, shared with the Design chapter). Each palette reads its colors from its own ambiance class, so all four show whatever the current ambiance.
+
 ### Breeze block sunlight (hero only)
 
 Afternoon sun crossing a perforated concrete screen (the breeze blocks of 1950s houses) and landing on the hero card. Same mood as the plaster rooms in sunlight (`image-6` to `image-8`). Component: `components/bento/decor/breeze-block-sunlight.tsx`, styles in `textures.css` › `.sunlight-breeze`, colors from `--sunlight` and `--sunlight-shade`.
@@ -457,6 +469,7 @@ An audit (LUI-178) found the site read as "generated in one click" despite the a
 - No stressed word, no staccato fragments, no "X, not Y" contrast.
 - No slogan heading with a full stop, no clever symmetrical sentence, no closing aphorism.
 - No triad of abstract nouns, no "Let's" call to action, no resume-speak qualities.
+- No full stop at the end of any homepage heading, even a plain sentence. Exception: Strive's tagline, quoted as the product writes it.
 - Concrete nouns and real facts (stack, teams, counts) instead of qualities.
 - FR is written natively, not translated from the EN structure.
 

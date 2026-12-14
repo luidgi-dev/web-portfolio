@@ -23,25 +23,13 @@ export async function StriveCard() {
       className="relative overflow-hidden"
     >
       <div className="relative flex h-full flex-col" data-testid="strive-card">
-        <div className="flex items-start justify-between gap-3">
-          <Image
-            src="/strive/logo-dark.svg"
-            alt=""
-            width={52}
-            height={52}
-            className="rounded-xl border border-border/40"
-          />
-          <ul
-            className="flex max-w-[5.5rem] flex-wrap justify-end gap-1.5"
-            aria-label={t('projectTagsLabel')}
-          >
-            {content.tags.map((tag) => (
-              <li key={tag}>
-                <span className="bento-chip">{tag}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Image
+          src="/strive/logo-dark.svg"
+          alt=""
+          width={52}
+          height={52}
+          className="rounded-xl border border-border/40"
+        />
         <h2 className="font-strive mt-4 text-xl font-bold tracking-tight">{content.title}</h2>
         <p className="mt-2 font-strive text-sm font-semibold tracking-tight text-foreground/90">
           {content.tagline}
@@ -49,6 +37,13 @@ export async function StriveCard() {
         <p className="mt-3 flex-1 font-sans text-sm leading-relaxed text-foreground/90">
           {content.summary}
         </p>
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={t('projectTagsLabel')}>
+          {content.tags.map((tag) => (
+            <li key={tag}>
+              <span className="bento-chip">{tag}</span>
+            </li>
+          ))}
+        </ul>
         <p className="mt-3 type-meta text-muted-foreground">
           {t('striveAvailability', { host: new URL(meta.url).host })}
         </p>

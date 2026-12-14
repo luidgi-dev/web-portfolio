@@ -14,6 +14,7 @@ import {
 } from '@/components/case-study/portfolio-visuals';
 import { SampleChips } from '@/components/case-study/sample-chips';
 import { SectionLabel } from '@/components/case-study/section-label';
+import { ThemePalette } from '@/components/case-study/theme-palette';
 import { ErrorPoster } from '@/components/error/error-poster';
 import type { DirectionId, PairId, PortfolioContent, Stat } from '@/lib/projects';
 import { themeName, themes } from '@/lib/themes';
@@ -21,9 +22,6 @@ import { cn, toOrdinal } from '@/lib/utils';
 
 // A reference and what it led to, side by side with mats of the same height.
 const pairRow = 'grid gap-5 md:grid-cols-2';
-
-// Read from inside each ambiance's own theme class, so all four palettes show at once.
-const swatchTokens = ['bg-background', 'bg-card', 'bg-secondary', 'bg-primary', 'bg-accent'];
 
 interface DesignChapterProps {
   chapter: ChapterInfo;
@@ -112,17 +110,11 @@ export function DesignChapter({ chapter, design, chips }: DesignChapterProps) {
                   className="aspect-[4/5]"
                   sizes="(min-width: 1024px) 20vw, (min-width: 640px) 45vw, 90vw"
                 />
-                <div
-                  className={cn(theme.id, 'mt-2.5 grid grid-cols-5 gap-1 rounded-[2px] p-1.5')}
-                  aria-hidden="true"
-                >
-                  {swatchTokens.map((token) => (
-                    <span
-                      key={token}
-                      className={cn('h-6 rounded-[2px] border border-border', token)}
-                    />
-                  ))}
-                </div>
+                <ThemePalette
+                  themeId={theme.id}
+                  className="mt-2.5 gap-1 rounded-[2px] p-1.5"
+                  swatchClassName="h-6 rounded-[2px] border border-border"
+                />
               </Plate>
             );
           })}

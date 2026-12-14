@@ -1,12 +1,31 @@
 'use client';
 
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
+import { useRef } from 'react';
 import { cn } from '@/lib/utils';
 
-function Tabs({ className, ...props }: TabsPrimitive.Root.Props) {
+function Tabs({ className, onValueChange, ...props }: TabsPrimitive.Root.Props) {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // With a sticky list, the next panel starts at its first line, not at the depth reached
+  // in the previous one. The scroll container's scroll padding clears the list.
+  function startPanelAtTop() {
+    const list = rootRef.current?.querySelector('[data-slot="tabs-list"]');
+    const panel = rootRef.current?.querySelector('[data-slot="tabs-panel"]:not([hidden])');
+    if (!list || !panel) return;
+    if (panel.getBoundingClientRect().top < list.getBoundingClientRect().bottom) {
+      panel.scrollIntoView({ block: 'start' });
+    }
+  }
+
   return (
     <TabsPrimitive.Root
+      ref={rootRef}
       data-slot="tabs"
+      onValueChange={(value, details) => {
+        onValueChange?.(value, details);
+        startPanelAtTop();
+      }}
       className={cn('flex flex-col gap-6', className)}
       {...props}
     />

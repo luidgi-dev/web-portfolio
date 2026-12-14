@@ -85,6 +85,24 @@ describe('CaseStudyModal', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
+  it('goes back only once when closed twice in a row', async () => {
+    renderAt('/en');
+    fireEvent.click(screen.getByRole('button', { name: 'Open strive' }));
+    const back = vi.spyOn(window.history, 'back');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+    expect(back).toHaveBeenCalledOnce();
+    await waitFor(() => expect(currentUrl()).toBe('/en'));
+
+    // A later visit can still be closed.
+    fireEvent.click(screen.getByRole('button', { name: 'Open strive' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(back).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(currentUrl()).toBe('/en'));
+  });
+
   it('closes with the back button', async () => {
     renderAt('/en');
     fireEvent.click(screen.getByRole('button', { name: 'Open strive' }));

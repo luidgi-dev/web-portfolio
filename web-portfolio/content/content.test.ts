@@ -114,12 +114,11 @@ describe('figures', () => {
 });
 
 describe('getProject', () => {
-  it('resolves the locale content and the case study number', () => {
+  it('resolves the locale content', () => {
     const project = getProject('strive', 'fr');
 
     expect(project.content).toBe(projects.strive.content.fr);
     expect(project.meta).toBe(projects.strive.meta);
-    expect(project.number).toBe('01');
   });
 
   it('falls back to the default locale', () => {
@@ -203,8 +202,14 @@ describe('messages', () => {
       HomePage.contactHeadline,
       HomePage.availabilityHeadline,
     ]);
+    const overviews = routing.locales.flatMap((locale) => [
+      ...slugs.map((slug) => projects[slug].content[locale].overview.heading),
+      experience[locale].overview.heading,
+    ]);
     const taglines = routing.locales.map((locale) => projects.portfolio.content[locale].tagline);
 
-    expect([...headings, ...taglines].filter((text) => text.endsWith('.'))).toEqual([]);
+    expect([...headings, ...overviews, ...taglines].filter((text) => text.endsWith('.'))).toEqual(
+      []
+    );
   });
 });

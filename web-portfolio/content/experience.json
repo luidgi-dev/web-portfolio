@@ -1,10 +1,10 @@
 {
   "en": {
     "overview": {
-      "problem": "Orders were tracked in spreadsheets, and reminders with payment links went out partly by hand.",
-      "lead": "I build the tools that customer service and logistics use every day, mostly in Python and Next.js.",
+      "heading": "Internal tools for customer service and logistics",
       "paragraphs": [
-        "I gather their needs, train users on each new version, and keep everything running. We are about six developers, each working with a few teams."
+        "Orders were tracked in spreadsheets, and reminders with payment links went out partly by hand. I build the tools that replace that work, mostly in Python and Next.js.",
+        "I gather each team's needs, train users on each new version, and keep everything running. We are about six developers, each working with a few teams."
       ],
       "facts": {
         "role": "Developer in a team of about six",
@@ -99,10 +99,10 @@
   },
   "fr": {
     "overview": {
-      "problem": "Les commandes étaient suivies dans des tableurs, et les relances avec lien de paiement partaient en partie à la main.",
-      "lead": "Je construis les outils que le service client et la logistique utilisent au quotidien, surtout en Python et Next.js.",
+      "heading": "Des outils internes pour le service client et la logistique",
       "paragraphs": [
-        "Je recueille leurs besoins, je forme les utilisateurs à chaque nouvelle version et je m'assure que tout tourne. On est environ six développeurs, chacun avec quelques équipes."
+        "Les commandes étaient suivies dans des tableurs, et les relances avec lien de paiement partaient en partie à la main. Je construis les outils qui prennent le relais, surtout en Python et Next.js.",
+        "Je recueille les besoins des équipes, je forme les utilisateurs à chaque nouvelle version et je m'assure que tout tourne. On est environ six développeurs, chacun avec quelques équipes."
       ],
       "facts": {
         "role": "Développeur dans une équipe d'environ six",

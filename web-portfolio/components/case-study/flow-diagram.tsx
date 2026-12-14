@@ -1,15 +1,9 @@
-import { itemCode, swatchClass } from '@/components/case-study/swatch';
+import { swatchClass } from '@/components/case-study/swatch';
 import { cn } from '@/lib/utils';
-
-interface FlowDiagramProps {
-  steps: string[];
-  /** Printed before the step letter, e.g. the figure number: 02-A, 02-B… */
-  code: string;
-}
 
 // A flow drawn as stitched leather labels joined by a seam. The list order
 // carries the sequence for screen readers; the seams are decoration.
-export function FlowDiagram({ steps, code }: FlowDiagramProps) {
+export function FlowDiagram({ steps }: { steps: string[] }) {
   return (
     <ol className="stitch-seam grid md:auto-cols-fr md:grid-flow-col">
       {steps.map((step, index) => (
@@ -20,9 +14,6 @@ export function FlowDiagram({ steps, code }: FlowDiagramProps) {
             swatchClass(index)
           )}
         >
-          <span className="type-meta text-foreground/70 normal-case" aria-hidden="true">
-            {itemCode(code, index)}
-          </span>
           <span className="mt-auto pt-3 text-sm leading-snug font-medium">{step}</span>
         </li>
       ))}

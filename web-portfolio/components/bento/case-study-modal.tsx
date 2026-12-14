@@ -42,6 +42,7 @@ const OPENED_HERE = 'studyOpenedHere';
 export function CaseStudyModal({ study, openLabel, children, ...content }: CaseStudyModalProps) {
   const t = useTranslations('HomePage');
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const goingBack = useRef(false);
   const open = useSearchParams().get(STUDY_PARAM) === study;
 
   function handleOpenChange(nextOpen: boolean) {
@@ -51,6 +52,10 @@ export function CaseStudyModal({ study, openLabel, children, ...content }: CaseS
       const url = pathname + studySearch(search, study);
       window.history.pushState({ [OPENED_HERE]: true }, '', url);
     } else if (window.history.state?.[OPENED_HERE]) {
+      // Going back is asynchronous: a second close before it lands would leave the site.
+      if (goingBack.current) return;
+      goingBack.current = true;
+      window.addEventListener('popstate', () => (goingBack.current = false), { once: true });
       window.history.back();
     } else {
       // Opened from a shared link: going back would leave the site.

@@ -11,7 +11,7 @@ export async function StriveCard() {
     getTranslations('CaseStudy'),
     getLocale(),
   ]);
-  const { meta, content, number } = getProject('strive', locale);
+  const { meta, content } = getProject('strive', locale);
 
   return (
     <BentoCard
@@ -53,7 +53,7 @@ export async function StriveCard() {
         study="strive"
         openLabel={t('striveOpenLabel')}
         title={content.title}
-        kicker={tCaseStudy('kicker', { number, type: content.type })}
+        kicker={tCaseStudy('kicker', { type: content.type })}
         description={content.tagline}
         titleClassName="font-strive"
         descriptionClassName="font-strive font-semibold not-italic"

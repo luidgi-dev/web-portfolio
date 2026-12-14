@@ -1,7 +1,6 @@
 import data from '@/content/projects.json';
 import { resolveLocale, type Locale } from '@/i18n/routing';
 import type { ThemeId } from '@/lib/themes';
-import { toOrdinal } from '@/lib/utils';
 
 export type { Locale };
 
@@ -39,8 +38,7 @@ export interface ProjectContent {
   type: string;
   tags: string[];
   overview: {
-    problem: string;
-    lead: string;
+    heading: string;
     paragraphs: string[];
     pillars: { heading: string; items: TitledItem[] };
     facts: { role: string; timeline: string; platform: string; status: string };
@@ -121,11 +119,9 @@ export const projects: { [Slug in ProjectSlug]: Project<ContentBySlug[Slug]> } =
 
 export function getProject<Slug extends ProjectSlug>(slug: Slug, locale: string) {
   const { meta, content }: Project<ContentBySlug[Slug]> = projects[slug];
-  const index = Object.keys(projects).indexOf(slug);
 
   return {
     meta,
     content: content[resolveLocale(locale)],
-    number: toOrdinal(index),
   };
 }

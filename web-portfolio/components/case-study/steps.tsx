@@ -1,4 +1,3 @@
-import { swatchClass } from '@/components/case-study/swatch';
 import type { TitledItem } from '@/lib/projects';
 import { cn } from '@/lib/utils';
 
@@ -7,11 +6,12 @@ interface StepsProps {
   className?: string;
 }
 
+// Numbered, so for a real sequence only. Items in no order go in TitledRows or TitledProse.
 export function Steps({ items, className }: StepsProps) {
   return (
-    <ol className={cn('grid gap-x-8 gap-y-8', className)}>
+    <ol className={cn('swatch-primary grid gap-x-8 gap-y-8', className)}>
       {items.map((item, index) => (
-        <li key={item.title} className={swatchClass(index)}>
+        <li key={item.title}>
           <span className="stamp-number" aria-hidden="true">
             {index + 1}
           </span>

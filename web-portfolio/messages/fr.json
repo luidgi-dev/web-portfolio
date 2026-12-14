@@ -57,7 +57,7 @@
     "themeHint": "Choisissez une palette, tirée d'intérieurs des années 50-60"
   },
   "CaseStudy": {
-    "kicker": "Étude de cas n° {number} · {type}",
+    "kicker": "Étude de cas · {type}",
     "workKicker": "Expérience professionnelle · CDI",
     "tabsLabel": "Chapitres de l'étude de cas",
     "tabOverview": "Aperçu",
@@ -89,9 +89,7 @@
     "lessons": "Ce que j'en retiens",
     "problem": "Problème",
     "built": "Réalisation",
-    "result": "Résultat",
-    "chapterKicker": "Chapitre {number} · {name}",
-    "itemPrefix": "N°"
+    "result": "Résultat"
   },
   "ErrorPage": {
     "notFoundTitle": "Page introuvable",

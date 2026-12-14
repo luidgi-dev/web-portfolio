@@ -57,7 +57,7 @@
     "themeHint": "Pick a palette, taken from mid-century interiors"
   },
   "CaseStudy": {
-    "kicker": "Case study No. {number} · {type}",
+    "kicker": "Case study · {type}",
     "workKicker": "Professional work · Permanent role",
     "tabsLabel": "Case study chapters",
     "tabOverview": "Overview",
@@ -89,9 +89,7 @@
     "lessons": "Lessons",
     "problem": "Problem",
     "built": "Built",
-    "result": "Result",
-    "chapterKicker": "Chapter {number} · {name}",
-    "itemPrefix": "No."
+    "result": "Result"
   },
   "ErrorPage": {
     "notFoundTitle": "Page not found",

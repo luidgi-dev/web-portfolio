@@ -36,7 +36,7 @@ export async function ProfessionalWorkCard() {
         <p className="mt-3 font-sans text-sm leading-relaxed text-foreground/90">
           {t('professionalWorkIntro')}
         </p>
-        <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <div className="mt-5 mb-5 grid gap-5 md:grid-cols-2">
           {CASES.map((item) => (
             <article key={item.label} className="border-t border-border pt-3">
               <h3 className="type-meta text-muted-foreground">{t(item.label)}</h3>

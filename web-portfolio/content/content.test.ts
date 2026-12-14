@@ -194,4 +194,17 @@ describe('messages', () => {
     expect(copyIssues(enMessages, rules)).toEqual([]);
     expect(copyIssues(frMessages, rules)).toEqual([]);
   });
+
+  it('keeps headings free of a closing full stop', () => {
+    const headings = [enMessages, frMessages].flatMap(({ HomePage }) => [
+      HomePage.heroTitle,
+      HomePage.profileTitle,
+      HomePage.professionalWorkTitle,
+      HomePage.contactHeadline,
+      HomePage.availabilityHeadline,
+    ]);
+    const taglines = routing.locales.map((locale) => projects.portfolio.content[locale].tagline);
+
+    expect([...headings, ...taglines].filter((text) => text.endsWith('.'))).toEqual([]);
+  });
 });

@@ -8,18 +8,14 @@ export async function BauhausGeometryCard() {
 
   return (
     <BentoCard colSpan={1} rowSpan={2} padded={false} className="min-h-[180px]">
-      <div
-        className="relative flex h-full min-h-[180px] flex-col"
-        data-testid="bauhaus-geometry-card"
-      >
-        <BauhausGeometryArt
-          className="absolute inset-0 h-full w-full"
-          aria-label={t('bauhausArtLabel')}
-        />
-        <div
-          className="relative mt-auto border-t border-border/50 bg-card/90 px-4 py-0.5"
-          aria-hidden="false"
-        >
+      <div className="flex h-full flex-col" data-testid="bauhaus-geometry-card">
+        <div className="relative min-h-[180px] flex-1">
+          <BauhausGeometryArt
+            className="absolute inset-0 h-full w-full"
+            aria-label={t('bauhausArtLabel')}
+          />
+        </div>
+        <div className="border-t border-border/50 px-4 py-0.5">
           <BauhausFooterNav />
         </div>
       </div>

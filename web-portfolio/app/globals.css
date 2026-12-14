@@ -75,6 +75,12 @@
     @apply border-border outline-ring/50;
   }
 
+  /* Avoids a single word alone on the last line, where the browser supports it. */
+  p,
+  dd {
+    text-wrap: pretty;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }

@@ -1,24 +1,12 @@
+import Image from 'next/image';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { BentoCard } from '@/components/bento/bento-card';
 import { CaseStudyCta, CaseStudyModal } from '@/components/bento/case-study-modal';
 import { PortfolioCaseStudy } from '@/components/case-study/portfolio-case-study';
+import { ambiancePhotos } from '@/components/case-study/portfolio-visuals';
+import { ThemePalette } from '@/components/case-study/theme-palette';
 import { getProject } from '@/lib/projects';
-import { cn } from '@/lib/utils';
-
-// Spans of the home grid, in DOM order: the map is the page itself, this card lit up.
-const PAGE_MAP = [
-  { col: 2, row: 2 },
-  { col: 1, row: 1 },
-  { col: 1, row: 2 },
-  { col: 1, row: 1 },
-  { col: 1, row: 1 },
-  { col: 1, row: 1 },
-  { col: 1, row: 1 },
-  { col: 1, row: 1 },
-  { col: 1, row: 2 },
-  { col: 1, row: 2, self: true },
-  { col: 2, row: 2 },
-];
+import { themes } from '@/lib/themes';
 
 export async function PortfolioCard() {
   const [t, tCaseStudy, locale] = await Promise.all([
@@ -40,15 +28,26 @@ export async function PortfolioCard() {
       <div className="relative flex h-full flex-col" data-testid="portfolio-card">
         <div
           role="img"
-          aria-label={t('portfolioMapLabel')}
-          className="hidden h-24 grid-cols-4 md:grid grid-rows-5 gap-1 rounded-xl border border-border/60 p-1.5"
+          aria-label={t('portfolioRoomsLabel')}
+          className="grid grid-cols-4 gap-1.5 md:grid-cols-2 lg:grid-cols-4"
         >
-          {PAGE_MAP.map(({ col, row, self }, index) => (
-            <span
-              key={index}
-              className={cn('rounded-[3px]', self ? 'bg-primary' : 'bg-foreground/10')}
-              style={{ gridColumn: `span ${col}`, gridRow: `span ${row}` }}
-            />
+          {themes.map(({ id }) => (
+            <div key={id} className="overflow-hidden rounded-[3px] border border-border">
+              <div className="relative h-20">
+                <Image
+                  src={ambiancePhotos[id].src}
+                  alt=""
+                  fill
+                  // The landscape photo is cropped to 80px tall, so it is drawn wider than its frame.
+                  sizes="110px"
+                  className="object-cover"
+                />
+              </div>
+              <ThemePalette
+                themeId={id}
+                swatchClassName="h-4 border-r border-border last:border-r-0"
+              />
+            </div>
           ))}
         </div>
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={t('projectTagsLabel')}>

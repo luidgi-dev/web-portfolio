@@ -5,7 +5,7 @@ export async function ProfileCard() {
   const t = await getTranslations('HomePage');
 
   return (
-    <BentoCard colSpan={1} label={t('profileLabel')}>
+    <BentoCard colSpan={1}>
       <div data-testid="profile-card">
         <h2 className="font-display text-xl font-bold tracking-tight md:text-2xl">
           {t('profileTitle')}

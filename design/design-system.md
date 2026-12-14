@@ -464,7 +464,7 @@ An audit (LUI-178) found the site read as "generated in one click" despite the a
 **Visual**
 - One recipe per element type everywhere (same label, same radius, same heading on every card) reads as a template. Vary treatments by role, as the two card labels do.
 - Decoration comes from a real object in `design/inspirations` and reads without its caption. No abstract SVG filler.
-- No stat strip: a row of tiles with a big numeral and a caps label is the hero-metric block of a SaaS landing page, whatever its texture. Key figures go in the prose or in a list at reading size (`figure-list.tsx`), and a figure appears once per case study.
+- No stat strip: a row of tiles with a big numeral and a caps label is the hero-metric block of a SaaS landing page, whatever its texture. Key figures go in the prose, in a list at reading size (`figure-list.tsx`), or together on one material object in the Build log (`figure-board.tsx`: a teak board for Strive, a paint card for the Portfolio). A figure appears once per case study.
 - One numbering system per view. In a case study the tabs carry the chapter numbers and the plates their figure numbers; no chapter kicker, no numbered tag, no item code.
 - Circled numbers (`steps.tsx`) are for a real sequence only, all in the same color. Items in no order go in `titled-items.tsx`.
 - Case studies do not open the same way: text beside the facts (Strive), a room photo (Portfolio), a strip of facts above the text (Professional work).

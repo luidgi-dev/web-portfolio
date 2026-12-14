@@ -77,6 +77,7 @@ export function PortfolioCaseStudy({ meta, content }: PortfolioCaseStudyProps) {
           render: () => (
             <BuildLogChapter
               buildLog={buildLog}
+              figuresOn="paint-card"
               evidence={{ before: evidence('before'), after: evidence('after') }}
             />
           ),

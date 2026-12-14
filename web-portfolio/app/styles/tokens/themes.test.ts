@@ -65,3 +65,15 @@ describe('theme text tokens', () => {
     }
   }
 });
+
+// Mirrors materials.css: `.material` mixes 40% of a swatch into the card.
+describe('text on the case study materials', () => {
+  for (const themeId of themeIds) {
+    for (const swatch of ['chart-1', 'chart-2', 'chart-3', 'chart-5']) {
+      it(`${themeId}: --foreground on the ${swatch} material reaches WCAG AA (4.5:1)`, () => {
+        const color = mix(readToken(themeId, 'card'), readToken(themeId, swatch), 0.4);
+        expect(contrast(readToken(themeId, 'foreground'), color)).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  }
+});

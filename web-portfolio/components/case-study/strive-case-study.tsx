@@ -50,6 +50,7 @@ export function StriveCaseStudy({ meta, content }: StriveCaseStudyProps) {
           render: () => (
             <BuildLogChapter
               buildLog={buildLog}
+              figuresOn="teak"
               evidence={{
                 before: <MomentumWindow {...momentumWindows.before} />,
                 after: <MomentumWindow {...momentumWindows.after} />,

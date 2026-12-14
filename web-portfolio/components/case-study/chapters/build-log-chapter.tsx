@@ -4,7 +4,7 @@ import { bodyText } from '@/components/case-study/case-study-shell';
 import { CatalogList } from '@/components/case-study/catalog-list';
 import { ChapterHeading } from '@/components/case-study/chapter-heading';
 import { PullQuote } from '@/components/case-study/pull-quote';
-import { FigureList } from '@/components/case-study/figure-list';
+import { FigureBoard, type FigureBoardMaterial } from '@/components/case-study/figure-board';
 import { SectionLabel } from '@/components/case-study/section-label';
 import { TitledProse } from '@/components/case-study/titled-items';
 import type { ProjectContent } from '@/lib/projects';
@@ -12,11 +12,12 @@ import { cn } from '@/lib/utils';
 
 interface BuildLogChapterProps {
   buildLog: ProjectContent['buildLog'];
+  figuresOn: FigureBoardMaterial;
   // The visual under each before and after caption, drawn by the project.
   evidence: Record<'before' | 'after', ReactNode>;
 }
 
-export function BuildLogChapter({ buildLog, evidence }: BuildLogChapterProps) {
+export function BuildLogChapter({ buildLog, figuresOn, evidence }: BuildLogChapterProps) {
   const t = useTranslations('CaseStudy');
 
   return (
@@ -24,11 +25,11 @@ export function BuildLogChapter({ buildLog, evidence }: BuildLogChapterProps) {
       <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
         <div>
           <SectionLabel>{t('inNumbers')}</SectionLabel>
-          <FigureList items={buildLog.stats} className="mt-3" />
+          <FigureBoard items={buildLog.stats} material={figuresOn} className="mt-3" />
         </div>
         <div>
           <SectionLabel>{t('whereItStands')}</SectionLabel>
-          <CatalogList items={buildLog.results} className="mt-3" />
+          <CatalogList items={buildLog.results} className="mt-3 lg:grid-cols-1" />
         </div>
       </div>
       <div className="mt-12">

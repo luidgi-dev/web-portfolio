@@ -4,7 +4,7 @@ Approved on 2026-11-02, to be reread on the page. EN and FR are written separate
 
 Confidentiality rules: the employer stays unnamed ("a high-end saddle maker"); the ERP stays "the ERP"; no money figures (order value, savings, payment link amounts); no screenshots, only generic diagrams drawn from scratch. The card figures are kept: they are global volumes, not money.
 
-Facts used, from Luidgi on 2026-11-02: permanent contract since July 2024, hired as a no-code maker; about 6 developers, each with preferred internal clients; ~30% of the time spent on monitoring; rebuild in use from Q1 2027. Card figures: 1,100+ orders in progress, ~1,500 messages a month, ~450 follow-ups closed a month in the tracking app, 4 brands on 2 sites (EU and US).
+Facts used, from Luidgi on 2026-11-02: permanent contract since August 2024, hired as a no-code maker; about 6 developers, each with preferred internal clients; ~30% of the time spent on monitoring; rebuild in use from Q1 2027. Card figures: 1,100+ orders in progress, ~1,500 messages a month, ~450 follow-ups closed a month in the tracking app, 4 brands on 2 sites (EU and US).
 
 ---
 
@@ -24,7 +24,7 @@ Facts used, from Luidgi on 2026-11-02: permanent contract since July 2024, hired
 
 **facts**
 - role: EN Developer in a team of about six · FR Développeur dans une équipe d'environ six
-- timeline: EN Since July 2024 · FR Depuis juillet 2024
+- timeline: EN Since August 2024 · FR Depuis août 2024
 - teams: EN Customer service, logistics, production · FR Service client, logistique, production
 - stack: EN Python, BigQuery, AppSheet, Google Cloud, Next.js, Supabase · FR Python, BigQuery, AppSheet, Google Cloud, Next.js, Supabase
 
